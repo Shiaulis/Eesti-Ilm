@@ -1,5 +1,5 @@
 Eesti Ilm is back, rebuilt for iOS 27.
+• A new app icon
 • Refreshed forecast list with day and night forecasts for the coming days
-• Home-screen widget in small and medium sizes
+• Home Screen widget in small and medium sizes
 • Sidebar navigation on iPad
-• Forecasts in English or Estonian, following the app language

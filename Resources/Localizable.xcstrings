@@ -539,7 +539,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The weather information is provided by\nEstonian Environment Agency"
+            "value" : "The weather information is provided by\nEstonian Environment Agency."
           }
         },
         "et" : {
