@@ -37,6 +37,32 @@ reviews:
         Limits: name and subtitle 30 characters, keywords 100, promotional text 170, description 4000.
     - path: "**/*.md"
       instructions: "Docs must match the actual commands, file paths and versions in the repo."
+    - path: "Resources/Localizable.xcstrings"
+      instructions: >-
+        String Catalog: en is the source language. et values are synced from Crowdin and changed only there,
+        so never suggest or ask for hand edits to et values in the repo.
+        Report a real et problem, such as a broken placeholder or a wrong meaning, as something to fix in Crowdin.
+        Review the en text and the translator comments against docs/localization.md.
+  pre_merge_checks:
+    # The built-in description check only has `mode`, so it cannot exempt Crowdin or Dependabot PRs.
+    # The custom check below replaces it.
+    description:
+      mode: "off"
+    custom_checks:
+      - name: "PR template check"
+        mode: warning
+        instructions: |
+          Check the pull request description against .github/pull_request_template.md.
+
+          Pass, and do not ask for any description or template change, if either is true:
+          - Crowdin PR: the title is exactly "Update translations from Crowdin" and the only changed file is
+            Resources/Localizable.xcstrings. An empty description is expected.
+          - Dependabot PR: the description is Dependabot's generated text and the changes only update dependency
+            versions in .github/workflows/, Gemfile or Gemfile.lock.
+
+          For every other pull request, pass only if the description follows the template: every template section
+          is present and filled in with content about this change, not just the HTML comment placeholder.
+          Otherwise fail and name the sections that are missing or empty.
   tools:
     swiftlint:
       enabled: false
