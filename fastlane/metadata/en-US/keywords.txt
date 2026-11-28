@@ -1,1 +1,1 @@
-ilmateade,ilmaprognoos,ilmateenistus,tallinn,tartu,temperature,wind,rain,snow,estonian,baltic,night
+ilmaprognoos,tallinn,tartu,pärnu,saaremaa,temperatuur,tuul,vihm,lumi,temperature,wind,rain,snow
