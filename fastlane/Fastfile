@@ -1,5 +1,6 @@
 require "json"
 require "open3"
+require File.expand_path("header_upload.rb", __dir__)
 
 default_platform(:ios)
 
@@ -102,6 +103,32 @@ platform :ios do
       run_precheck_before_submit: false,
       skip_app_version_update: true
     )
+  end
+
+  desc "Put the App Store header image (fastlane/creative/en-US/header.png) on the editable App Store version"
+  desc "version:X.Y.Z (required), as product page header and search results image, replacing the ones it has"
+  desc "(App Asset Library endpoints of the App Store Connect API; never submits for review)"
+  lane :header do |options|
+    version = options[:version].to_s
+    UI.user_error!("Pass the App Store version: fastlane header version:X.Y.Z") if version.empty?
+
+    app_store_connect_api_key(
+      key_id: ENV.fetch("APP_STORE_CONNECT_API_KEY_KEY_ID"),
+      issuer_id: ENV.fetch("APP_STORE_CONNECT_API_KEY_ISSUER_ID"),
+      key_content: ENV.fetch("APP_STORE_CONNECT_API_KEY_KEY")
+    )
+
+    begin
+      HeaderUpload.new(
+        root: File.expand_path("..", __dir__),
+        bundle_id: CredentialsManager::AppfileConfig.try_fetch_value(:app_identifier),
+        version: version,
+        token: Spaceship::ConnectAPI.token,
+        log: ->(message) { UI.message(message) }
+      ).run
+    rescue HeaderUpload::Error => e
+      UI.user_error!(e.message)
+    end
   end
 
   desc "Archive the EstonianWeather scheme (app + widget), upload it to TestFlight with What to Test notes,"

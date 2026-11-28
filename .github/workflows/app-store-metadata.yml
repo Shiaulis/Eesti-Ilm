@@ -1,6 +1,7 @@
 name: App Store metadata
 
-# Manual only: uploads the App Store metadata, the screenshots or both with the fastlane lanes.
+# Manual only: uploads the App Store metadata, the screenshots, the header image or several of them with the
+# fastlane lanes. `both` is metadata and screenshots, `all` adds the header image.
 # It uploads no binary, never submits for review and changes no release settings.
 on:
   workflow_dispatch:
@@ -12,10 +13,12 @@ on:
           - metadata
           - screenshots
           - both
+          - header
+          - all
         default: metadata
         required: true
       version:
-        description: App version, for example 2.3 (screenshots go to the editable App Store version)
+        description: App version, for example 2.3 (screenshots and header go to the editable App Store version)
         type: string
         required: true
 
@@ -57,9 +60,9 @@ jobs:
         with:
           bundler-cache: true
 
-      # Runs before the screenshots: it can create the App Store version that they need.
+      # Runs first: it can create the App Store version that the screenshots and the header need.
       - name: Upload metadata
-        if: inputs.upload == 'metadata' || inputs.upload == 'both'
+        if: inputs.upload == 'metadata' || inputs.upload == 'both' || inputs.upload == 'all'
         env:
           VERSION: ${{ inputs.version }}
           APP_STORE_CONNECT_API_KEY_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY_ID }}
@@ -68,9 +71,18 @@ jobs:
         run: bundle exec fastlane metadata "version:${VERSION}"
 
       - name: Upload screenshots
-        if: inputs.upload == 'screenshots' || inputs.upload == 'both'
+        if: inputs.upload == 'screenshots' || inputs.upload == 'both' || inputs.upload == 'all'
         env:
           APP_STORE_CONNECT_API_KEY_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY_ID }}
           APP_STORE_CONNECT_API_KEY_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ISSUER_ID }}
           APP_STORE_CONNECT_API_KEY_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY }}
         run: bundle exec fastlane screenshots
+
+      - name: Upload header image
+        if: inputs.upload == 'header' || inputs.upload == 'all'
+        env:
+          VERSION: ${{ inputs.version }}
+          APP_STORE_CONNECT_API_KEY_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY_ID }}
+          APP_STORE_CONNECT_API_KEY_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY }}
+        run: bundle exec fastlane header "version:${VERSION}"

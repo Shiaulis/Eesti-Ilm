@@ -105,9 +105,10 @@ Release tooling is [fastlane](https://fastlane.tools), run through Bundler. The 
 bundle install
 bundle exec fastlane metadata
 bundle exec fastlane screenshots
+bundle exec fastlane header version:2.3
 ```
 
-Both uploads can also run from the [App Store metadata](.github/workflows/app-store-metadata.yml) workflow, with no API key on a local Mac. Start it by hand on `master` and choose `metadata`, `screenshots` or `both`, plus the app version (for example `2.3`).
+These uploads can also run from the [App Store metadata](.github/workflows/app-store-metadata.yml) workflow, with no API key on a local Mac. Start it by hand on `master` and choose `metadata`, `screenshots`, `both` (those two), `header` or `all` (all three), plus the app version (for example `2.3`).
 
 `fastlane metadata` uploads the App Store metadata in [`fastlane/metadata/`](fastlane/metadata/) (`en-US` only, because App Store Connect has no Estonian listing; the app itself is localized in English and Estonian). It authenticates with an App Store Connect API key read from these environment variables:
 
@@ -116,6 +117,8 @@ Both uploads can also run from the [App Store metadata](.github/workflows/app-st
 - `APP_STORE_CONNECT_API_KEY_KEY`
 
 `fastlane screenshots` uploads the App Store screenshots in [`fastlane/screenshots/en-US/`](fastlane/screenshots/en-US/) (file names sort in display order) and replaces the screenshots already on the App Store version. It uses the same API key. The set, how to retake it and the accepted sizes are in the [screenshot guide](docs/app-store-screenshots.md).
+
+`fastlane header` puts the header image [`fastlane/creative/en-US/header.png`](fastlane/creative/en-US/header.png) on the App Store version, as product page header and search results image. It uses the same API key; see the [guide](docs/app-store-screenshots.md#header-image).
 
 Never commit the key or its values.
 

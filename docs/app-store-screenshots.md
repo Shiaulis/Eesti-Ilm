@@ -98,7 +98,7 @@ From Apple's [screenshot specifications](https://developer.apple.com/help/app-st
 
 ## Uploading
 
-Only when the owner asks. Run the [App Store metadata](../.github/workflows/app-store-metadata.yml) workflow on `master` with `upload: screenshots` (or `both`) and the version. It replaces **every** screenshot on that version. It runs `fastlane screenshots`, which uses the screenshot resources Apple deprecated in App Store Connect API 4.5.1.
+Only when the owner asks. Run the [App Store metadata](../.github/workflows/app-store-metadata.yml) workflow on `master` with `upload: screenshots` (or `both` / `all`) and the version. It replaces **every** screenshot on that version. It runs `fastlane screenshots`, which uses the screenshot resources Apple deprecated in App Store Connect API 4.5.1.
 
 Not verified yet: whether App Store Connect accepts folded and unfolded Duo sizes in one set. If it refuses, note it here; the owner then picks one.
 
@@ -111,3 +111,38 @@ Fix these at the next retake:
 - Mid-scroll framing: `1_iphone69_2`, `2_ipad13_2`, `3_iphoneduo_2`.
 - The iPad shots show the window resize handle in the bottom-right corner.
 - The iPhone and iPad Settings shots show the data credit without its final period, unlike the current app.
+
+## Header image
+
+The App Store "Header and Search Results" creative asset: one **universal** image, used as the product page header and, through **Use header asset in search results**, in search results. The App Store shows it only on iOS and iPadOS 27 or later.
+
+| | |
+| --- | --- |
+| Image | `fastlane/creative/en-US/header.png` |
+| Source | `ReleaseRelatedInfo/AppStoreHeader/header.html` (uses the design book icon and Nunito font, and `1_iphone69_1_forecasts.jpg`) |
+| Format | 16:9, 5244 × 2950, PNG, no alpha |
+| Art safe area | 1402 × 962 at x 1921, y 660: keep everything important inside it |
+
+Sizes are from Apple's [creative assets specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/).
+
+### Re-render
+
+After changing the source or retaking `1_iphone69_1_forecasts.jpg`, render with Google Chrome from the repo root. Keep the GPU on: `--disable-gpu` clips the phone's shadow to a hard rectangle.
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=2 --window-size=2622,1475 --virtual-time-budget=3000 --screenshot="$PWD/fastlane/creative/en-US/header.png" "file://$PWD/ReleaseRelatedInfo/AppStoreHeader/header.html"
+sips -g pixelWidth -g pixelHeight -g hasAlpha fastlane/creative/en-US/header.png
+```
+
+### Upload
+
+Only when the owner asks. Run the same workflow with `upload: header` (`all` is metadata, screenshots and header; `both` leaves the header out). It runs `fastlane header version:X.Y.Z` ([`fastlane/header_upload.rb`](../fastlane/header_upload.rb)), which:
+
+- needs an editable version and an API key with the Account Holder, Admin or App Manager role;
+- uploads the image to the app's [asset library](https://developer.apple.com/documentation/appstoreconnectapi/app-asset-library), or reuses the upload of the same file;
+- replaces the version's `en-US` header and search results placements with it;
+- submits nothing for review.
+
+The API has no "use header asset in search results" switch: the lane places the same image as `PRODUCT_PAGE_HEADER_ASSET` and as `APP_STORE_SEARCH_RESULTS_ASSET`. Earlier images stay in the asset library.
+
+Not run against App Store Connect yet. After the first run, check the version's **Header and Search Results** tab.
