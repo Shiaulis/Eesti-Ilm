@@ -1196,12 +1196,12 @@ th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: u
         <figure><svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><use href="#favicon"/></svg>48</figure>
         <figure><svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><use href="#favicon"/></svg>32</figure>
         <figure><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><use href="#favicon"/></svg>16</figure>
-        <figure><img class="touch" src="assets/icon/icon-1024.png" alt="">apple-touch-icon</figure>
+        <figure><img class="touch" src="assets/icon/icon-square-864.png" alt="">apple-touch-icon</figure>
       </div>
       <ul class="small" style="margin-top:14px">
         <li><code>favicon.svg</code>: the dusk gradient square (22% corner radius) with the sun and cloud from the icon's shapes. It reads at 16 px, so it needs no simplified version.</li>
         <li><code>favicon.ico</code>: a 32 × 32 fallback.</li>
-        <li><code>apple-touch-icon.png</code>: 180 × 180 square from <code>icon-1024.png</code>. iOS rounds the corners itself.</li>
+        <li><code>apple-touch-icon.png</code>: 180 × 180 from <code>icon-square-864.png</code>, a centre crop of the icon export, because Icon Composer only exports the icon with its rounded mask. iOS rounds the corners itself.</li>
         <li><code>og-image.png</code>, 1200 × 630, <b>one image for both languages</b>: Background, the icon on the left, “Eesti Ilm” in Nunito and “eestiilm.app” in Accent, with the horizon line along the bottom edge. No pitch sentence, so nothing in it needs translating. Light only, because link previews do not follow dark mode.</li>
       </ul>
     </div>
@@ -1239,7 +1239,8 @@ th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: u
     <h3>Files</h3>
     <ul class="small">
       <li><code>assets/icon/EestiIlm.icon</code> · the Icon Composer source of the app icon</li>
-      <li><code>assets/icon/icon-1024.png</code> · flat 1024 export</li>
+      <li><code>assets/icon/icon-1024.png</code> · rounded 1024 export</li>
+      <li><code>assets/icon/icon-square-864.png</code> · square centre crop of the 1024 export, the source of <code>apple-touch-icon.png</code></li>
       <li><code>assets/icon/icon-*.png</code> · renders of each appearance</li>
       <li><code>assets/website/nunito-800.woff2</code> · Nunito ExtraBold, Latin and Latin Extended, the file the site self-hosts</li>
       <li><code>assets/website/Nunito-OFL.txt</code> · the font's SIL Open Font License</li>
