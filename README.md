@@ -115,7 +115,7 @@ Both uploads can also run from the [App Store metadata](.github/workflows/app-st
 - `APP_STORE_CONNECT_API_KEY_ISSUER_ID`
 - `APP_STORE_CONNECT_API_KEY_KEY`
 
-`fastlane screenshots` uploads the App Store screenshots in [`fastlane/screenshots/en-US/`](fastlane/screenshots/en-US/) (iPhone 6.9" at 1320x2868 and iPad 13" at 2064x2752, three each; file names sort in display order) and replaces the screenshots already on the App Store version. It uses the same API key.
+`fastlane screenshots` uploads the App Store screenshots in [`fastlane/screenshots/en-US/`](fastlane/screenshots/en-US/) (file names sort in display order) and replaces the screenshots already on the App Store version. It uses the same API key. The set, how to retake it and the accepted sizes are in the [screenshot guide](docs/app-store-screenshots.md).
 
 Never commit the key or its values.
 

@@ -21,6 +21,7 @@ Eesti Ilm is an iOS weather app for Estonia showing [ilmateenistus.ee](https://w
 | `EstonianWeatherTests/`, `NetworkingTests/`, `WeatherCoreTests/` | Unit test targets (Swift Testing) |
 | `Resources/` | `Localizable.xcstrings`, `EstonianWeather.xctestplan`, `Settings.bundle` |
 | `docs/localization.md` | Localization, String Catalog, and Crowdin rules |
+| `docs/app-store-screenshots.md` | App Store screenshot set, capture and upload |
 | `ReleaseRelatedInfo/` | README images, icon sources, `DesignBook/index.html` |
 | `fastlane/` | `Fastfile` (`metadata`, `screenshots`, `beta`), `metadata/`, `screenshots/`, `testflight_notes.txt` |
 | `.github/`, `.swiftformat`, `crowdin.yml` | CI (`ci.yml`), TestFlight (`testflight.yml`), Dependabot, formatting, Crowdin |
