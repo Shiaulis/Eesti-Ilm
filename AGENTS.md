@@ -21,6 +21,7 @@ Eesti Ilm is an iOS weather app for Estonia showing [ilmateenistus.ee](https://w
 | `EstonianWeatherTests/`, `NetworkingTests/`, `WeatherCoreTests/` | Unit test targets (Swift Testing) |
 | `Resources/` | `Localizable.xcstrings`, `EstonianWeather.xctestplan`, `Settings.bundle` |
 | `docs/localization.md` | Localization, String Catalog, and Crowdin rules |
+| `docs/app-store-screenshots.md` | App Store screenshot set and header image, capture and upload |
 | `ReleaseRelatedInfo/` | README images, icon sources, `DesignBook/index.html` |
 | `fastlane/` | `Fastfile` (`metadata`, `screenshots`, `beta`), `metadata/`, `screenshots/`, `testflight_notes.txt` |
 | `.github/`, `.swiftformat`, `crowdin.yml` | CI (`ci.yml`), TestFlight (`testflight.yml`), Dependabot, formatting, Crowdin |
@@ -70,7 +71,7 @@ xcodebuild test -project EstonianWeather.xcodeproj -scheme EstonianWeather -test
 - `Networking` and `WeatherCore` are in-repo frameworks, not versioned or tagged separately — change them in the same PR as app code.
 - SPM dependencies (`SWXMLHash`, `swift-http-types`) live in `EstonianWeather.xcodeproj` (pinned in `Package.resolved`). Dependabot (`.github/dependabot.yml`) updates `github-actions` and `bundler` only.
 - Each TestFlight upload requires a PR raising `CURRENT_PROJECT_VERSION` (keeping app, widget, and frameworks in sync) and updating `fastlane/testflight_notes.txt`.
-- **Never run any fastlane lane (`metadata`, `screenshots`, `beta`) or trigger `.github/workflows/testflight.yml` or `.github/workflows/app-store-metadata.yml` unless the owner asks.**
+- **Never run any fastlane lane (`metadata`, `screenshots`, `header`, `beta`) or trigger `.github/workflows/testflight.yml` or `.github/workflows/app-store-metadata.yml` unless the owner asks.**
 - Owner-only release checklists live in the [Owner Release & Ops Runbook](https://linear.app/eestiilm/document/owner-release-and-ops-runbook-978d9997d674) in Linear.
 
 ## Ticket workflow
