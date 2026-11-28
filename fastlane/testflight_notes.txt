@@ -5,11 +5,13 @@ What's new:
 - Refreshed forecast list with day and night forecasts for the coming days
 - Home Screen widget in small and medium sizes
 - Sidebar navigation on iPad
+- Ready for iPhone Duo, folded and unfolded
 
 What to check:
 - The forecast loads and matches ilmateenistus.ee
 - The new app icon on the Home Screen
 - The widget in small and medium sizes on the Home Screen
 - On iPad, the sidebar and moving between its sections
+- On iPhone Duo, the forecast and widgets folded and unfolded
 - Changing the app language between English and Estonian in iOS Settings
 - Support and Privacy Policy in Settings open eestiilm.app
