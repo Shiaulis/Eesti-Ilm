@@ -480,8 +480,8 @@
       "localizations" : {
         "et" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Privacy Policy"
+            "state" : "translated",
+            "value" : "Privaatsuspoliitika"
           }
         }
       }
@@ -544,8 +544,8 @@
         },
         "et" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ilmateabe toob teieni\nKeskkonnaagentuur"
+            "state" : "new",
+            "value" : "The weather information is provided by\nEstonian Environment Agency."
           }
         }
       }
@@ -567,8 +567,8 @@
       "localizations" : {
         "et" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Support"
+            "state" : "translated",
+            "value" : "Tugi"
           }
         }
       }
