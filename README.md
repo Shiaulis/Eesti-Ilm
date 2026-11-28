@@ -107,6 +107,8 @@ bundle exec fastlane metadata
 bundle exec fastlane screenshots
 ```
 
+Both uploads can also run from the [App Store metadata](.github/workflows/app-store-metadata.yml) workflow, with no API key on a local Mac. Start it by hand on `master` and choose `metadata`, `screenshots` or `both`, plus the app version (for example `2.3`).
+
 `fastlane metadata` uploads the App Store metadata in [`fastlane/metadata/`](fastlane/metadata/) (`en-US` only, because App Store Connect has no Estonian listing; the app itself is localized in English and Estonian). It authenticates with an App Store Connect API key read from these environment variables:
 
 - `APP_STORE_CONNECT_API_KEY_KEY_ID`
