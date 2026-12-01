@@ -32,6 +32,35 @@ struct ForecastListSnapshotTests {
     }
 
     @Test
+    func prependsCurrentWeatherSectionFirstWhenRequested() {
+        let forecast = self.makeForecast()
+
+        let snapshot = ForecastListSnapshot.make(
+            includesCurrentWeather: true,
+            forecasts: [forecast],
+            includesDisclaimer: true
+        )
+
+        #expect(snapshot.sectionIdentifiers == [.currentWeather, .forecast(forecast.id), .disclaimer])
+        #expect(snapshot.itemIdentifiers(inSection: .currentWeather) == [.currentWeather])
+        #expect(snapshot.itemIdentifiers(inSection: .forecast(forecast.id)) == [.night(forecast.id), .day(forecast.id)])
+        #expect(snapshot.itemIdentifiers(inSection: .disclaimer) == [.disclaimer])
+    }
+
+    @Test
+    func buildsCurrentWeatherSectionWithoutForecasts() {
+        let snapshot = ForecastListSnapshot.make(
+            includesCurrentWeather: true,
+            forecasts: [],
+            includesDisclaimer: true
+        )
+
+        #expect(snapshot.sectionIdentifiers == [.currentWeather, .disclaimer])
+        #expect(snapshot.itemIdentifiers(inSection: .currentWeather) == [.currentWeather])
+        #expect(snapshot.itemIdentifiers(inSection: .disclaimer) == [.disclaimer])
+    }
+
+    @Test
     func isEmptyWithoutForecastsAndDisclaimer() {
         let snapshot = ForecastListSnapshot.make(forecasts: [], includesDisclaimer: false)
 
