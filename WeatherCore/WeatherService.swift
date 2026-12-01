@@ -15,19 +15,26 @@ public final nonisolated class WeatherService {
 
     private let networkClient: WeatherNetworkClient
     private let forecastsParser: ForecastsParser
+    private let observationsParser: ObservationsParser
     private let logger = Logger(subsystem: "com.shiaulis.WeatherCore", category: "WeatherService")
 
     // MARK: - Init -
 
-    init(networkClient: WeatherNetworkClient, forecastsParser: ForecastsParser) {
+    init(
+        networkClient: WeatherNetworkClient,
+        forecastsParser: ForecastsParser,
+        observationsParser: ObservationsParser = SWXMLHashXMLParser()
+    ) {
         self.networkClient = networkClient
         self.forecastsParser = forecastsParser
+        self.observationsParser = observationsParser
     }
 
     public convenience init() {
         self.init(
             networkClient: URLSessionNetworkClient(urlSession: .shared),
-            forecastsParser: SWXMLHashXMLParser()
+            forecastsParser: SWXMLHashXMLParser(),
+            observationsParser: SWXMLHashXMLParser()
         )
     }
 
@@ -45,6 +52,23 @@ public final nonisolated class WeatherService {
         }
         catch {
             self.logger.log("Failed to fetch or parse forecasts: \(error, privacy: .public)")
+            throw error
+        }
+    }
+
+    /// Fetches the latest live observations from all Estonian weather stations.
+    public func getObservations() async throws -> ObservationSnapshot {
+        do {
+            self.logger.log("Observations requested")
+            let data = try await self.networkClient.getObservationData()
+            let observations = try await self.observationsParser.decodeObservations(from: data)
+            self.logger.log("Received \(observations.stations.count) station observations")
+            let snapshot = ObservationSnapshot(from: observations)
+            self.logger.log("Parsed \(snapshot.stations.count) station observations")
+            return snapshot
+        }
+        catch {
+            self.logger.log("Failed to fetch or parse observations: \(error, privacy: .public)")
             throw error
         }
     }

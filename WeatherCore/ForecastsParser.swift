@@ -15,7 +15,7 @@ nonisolated protocol ForecastsParser {
 
 nonisolated struct SWXMLHashXMLParser: ForecastsParser {
 
-    private let parser: XMLHash
+    let parser: XMLHash
 
     init() {
         self.parser = .config { configuration in

@@ -12,4 +12,10 @@ struct WeatherServiceTests {
     func example() async throws {
         _ = try await self.sut.getForecasts(for: .estonian)
     }
+
+    @Test
+    func observations() async throws {
+        let snapshot = try await self.sut.getObservations()
+        #expect(!snapshot.stations.isEmpty)
+    }
 }

@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// Maps the phenomenon text of the ilmateenistus.ee forecast to an SF Symbol name and localization key.
+/// Maps the phenomenon text of the ilmateenistus.ee forecasts and observations to an SF Symbol name and localization key.
 ///
 /// The app and the widget share this mapping so the same weather shows the same symbol and label everywhere.
 public enum WeatherPhenomenonIcon {
@@ -60,6 +60,7 @@ public enum WeatherPhenomenonIcon {
         "heavy snowfall": ("cloud.snow", "Heavy snowfall"),
         "snowstorm": ("cloud.snow", "Snowstorm"),
         "drifting snow": ("cloud.snow", "Drifting snow"),
+        "blowing snow": ("cloud.snow", "Blowing snow"),
         "light shower": ("cloud.drizzle", "Light shower"),
         "moderate shower": ("cloud.rain", "Moderate shower"),
         "heavy shower": ("cloud.heavyrain", "Heavy shower"),
@@ -69,6 +70,7 @@ public enum WeatherPhenomenonIcon {
         "light sleet": ("cloud.sleet", "Light sleet"),
         "moderate sleet": ("cloud.sleet", "Moderate sleet"),
         "risk of glaze": ("thermometer.snowflake", "Risk of glaze"),
+        "glaze": ("thermometer.snowflake", "Glaze"),
         "hail": ("cloud.hail", "Hail"),
         "mist": ("cloud.fog", "Mist"),
         "fog": ("cloud.fog", "Fog"),

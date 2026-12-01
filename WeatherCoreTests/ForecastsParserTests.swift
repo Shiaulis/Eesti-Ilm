@@ -219,4 +219,8 @@ private nonisolated struct StubWeatherNetworkClient: WeatherNetworkClient, Senda
     func getForecastData(for _: WeatherLanguage) async throws -> Data {
         self.data
     }
+
+    func getObservationData() async throws -> Data {
+        self.data
+    }
 }

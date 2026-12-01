@@ -30,6 +30,10 @@
         }
       }
     },
+    "Blowing snow" : {
+      "comment" : "Weather phenomenon name from live station observations: snow lifted from the ground by the wind. Shown with the weather icon and read as the icon's accessibility label.",
+      "extractionState" : "manual"
+    },
     "Check Estonian weather forecast." : {
       "comment" : "Widget description shown in the widget gallery.",
       "localizations" : {
@@ -178,6 +182,10 @@
           }
         }
       }
+    },
+    "Glaze" : {
+      "comment" : "Weather phenomenon name from live station observations: a smooth ice coating left by freezing rain or drizzle. Shown with the weather icon and read as the icon's accessibility label.",
+      "extractionState" : "manual"
     },
     "Hail" : {
       "comment" : "Weather phenomenon name from the forecast. Shown under the weather icon in the widget and read as the icon's accessibility label in the app.",

@@ -26,6 +26,7 @@ struct WeatherPhenomenonIconTests {
         ("Moderate rain", "cloud.rain"),
         ("Heavy rain", "cloud.heavyrain"),
         ("Risk of glaze", "thermometer.snowflake"),
+        ("Glaze", "thermometer.snowflake"),
         ("Light sleet", "cloud.sleet"),
         ("Moderate sleet", "cloud.sleet"),
         ("Light snow", "cloud.snow"),
@@ -36,6 +37,7 @@ struct WeatherPhenomenonIconTests {
         ("Heavy snowfall", "cloud.snow"),
         ("Snowstorm", "cloud.snow"),
         ("Drifting snow", "cloud.snow"),
+        ("Blowing snow", "cloud.snow"),
         ("Hail", "cloud.hail"),
         ("Mist", "cloud.fog"),
         ("Fog", "cloud.fog"),
@@ -44,6 +46,40 @@ struct WeatherPhenomenonIconTests {
     ])
     func knownPhenomenaMapToExpectedSFSymbols(phenomenon: String, expectedSymbol: String) {
         #expect(WeatherPhenomenonIcon.symbolName(for: phenomenon) == expectedSymbol)
+    }
+
+    @Test(arguments: [
+        "Clear",
+        "Few clouds",
+        "Variable clouds",
+        "Cloudy with clear spells",
+        "Overcast",
+        "Light snow shower",
+        "Moderate snow shower",
+        "Heavy snow shower",
+        "Light shower",
+        "Moderate shower",
+        "Heavy shower",
+        "Light rain",
+        "Moderate rain",
+        "Heavy rain",
+        "Glaze",
+        "Light sleet",
+        "Moderate sleet",
+        "Light snowfall",
+        "Moderate snowfall",
+        "Heavy snowfall",
+        "Blowing snow",
+        "Drifting snow",
+        "Hail",
+        "Mist",
+        "Fog",
+        "Thunder",
+        "Thunderstorm",
+    ])
+    func observationPhenomenaAreKnown(phenomenon: String) {
+        #expect(WeatherPhenomenonIcon.symbolName(for: phenomenon) != WeatherPhenomenonIcon.defaultSymbolName)
+        #expect(WeatherPhenomenonIcon.localizationKey(for: phenomenon) == phenomenon)
     }
 
     @Test
@@ -78,6 +114,7 @@ struct WeatherPhenomenonIconTests {
         ("Heavy snowfall", "Heavy snowfall"),
         ("Snowstorm", "Snowstorm"),
         ("Drifting snow", "Drifting snow"),
+        ("Blowing snow", "Blowing snow"),
         ("Light shower", "Light shower"),
         ("Moderate shower", "Moderate shower"),
         ("Heavy shower", "Heavy shower"),
@@ -87,6 +124,7 @@ struct WeatherPhenomenonIconTests {
         ("Light sleet", "Light sleet"),
         ("Moderate sleet", "Moderate sleet"),
         ("Risk of glaze", "Risk of glaze"),
+        ("Glaze", "Glaze"),
         ("Hail", "Hail"),
         ("Mist", "Mist"),
         ("Fog", "Fog"),
