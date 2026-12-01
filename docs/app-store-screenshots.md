@@ -119,7 +119,7 @@ The App Store "Header and Search Results" creative asset: one **universal** imag
 | | |
 | --- | --- |
 | Image | `fastlane/creative/en-US/header.png` |
-| Source | `ReleaseRelatedInfo/AppStoreHeader/header.html` (uses the design book icon and Nunito font, and `1_iphone69_1_forecasts.jpg`) |
+| Source | `ReleaseRelatedInfo/AppStoreHeader/header.html` (uses its local `icon-square-864.png` and `nunito-800.woff2` copies, plus `1_iphone69_1_forecasts.jpg`) |
 | Format | 16:9, 5244 × 2950, PNG, no alpha |
 | Art safe area | 1402 × 962 at x 1921, y 660: Apple asks to keep key artwork inside it |
 

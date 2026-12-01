@@ -22,7 +22,7 @@ Eesti Ilm is an iOS weather app for Estonia showing [ilmateenistus.ee](https://w
 | `Resources/` | `Localizable.xcstrings`, `EstonianWeather.xctestplan`, `Settings.bundle` |
 | `docs/localization.md` | Localization, String Catalog, and Crowdin rules |
 | `docs/app-store-screenshots.md` | App Store screenshot set and header image, capture and upload |
-| `ReleaseRelatedInfo/` | README images, icon sources, `DesignBook/index.html` |
+| `ReleaseRelatedInfo/` | README images, icon sources, App Store header source (`AppStoreHeader/header.html`) |
 | `fastlane/` | `Fastfile` (`metadata`, `screenshots`, `beta`), `metadata/`, `screenshots/`, `testflight_notes.txt` |
 | `.github/`, `.swiftformat`, `crowdin.yml` | CI (`ci.yml`), TestFlight (`testflight.yml`), Dependabot, formatting, Crowdin |
 
@@ -64,6 +64,7 @@ xcodebuild test -project EstonianWeather.xcodeproj -scheme EstonianWeather -test
 - Never commit secrets or personal data (API keys, Apple ID, private emails, phone numbers).
 - Never mention the owner's Apple Developer account, membership, or its status in files, commit messages, PR descriptions, or comments.
 - **Localization**: English (`en`) and Estonian (`et`) only via `Resources/Localizable.xcstrings`. Every new string needs a translator comment; never edit `et` values by hand (Crowdin syncs them). Read [docs/localization.md](docs/localization.md) before changing UI text, `Settings.bundle`, or App Store metadata.
+- **Design**: Visual work follows the design book in [Shiaulis/DesignBook-eestiilm](https://github.com/Shiaulis/DesignBook-eestiilm) (local `~/Developer/DesignBook-eestiilm`, sections `#icon`, `#palette`, `#type`, `#symbols`, `#primitives`). Read it before changing UI, and don't invent colors, fonts, or symbols it doesn't define.
 - **Keeping `AGENTS.md` lean**: Only add cross-cutting rules needed in every session. Put task-specific guides in `docs/`, let code and workflows document their own implementation, and put owner-only processes in Linear.
 
 ## Dependencies and releases
