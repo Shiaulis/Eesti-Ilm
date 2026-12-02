@@ -69,16 +69,16 @@ xcodebuild test -project EstonianWeather.xcodeproj -scheme EstonianWeather -test
 
 ## Dependencies and releases
 
-- `Networking` and `WeatherCore` are in-repo frameworks, not versioned or tagged separately — change them in the same PR as app code.
+- `Networking` and `WeatherCore` are in-repo frameworks, not versioned or tagged separately — change them in the same commit as app code.
 - SPM dependencies (`SWXMLHash`, `swift-http-types`) live in `EstonianWeather.xcodeproj` (pinned in `Package.resolved`). Dependabot (`.github/dependabot.yml`) updates `github-actions` and `bundler` only.
-- Each TestFlight upload requires a PR raising `CURRENT_PROJECT_VERSION` (keeping app, widget, and frameworks in sync) and updating `fastlane/testflight_notes.txt`.
+- Each TestFlight upload requires a commit raising `CURRENT_PROJECT_VERSION` (keeping app, widget, and frameworks in sync) and updating `fastlane/testflight_notes.txt`.
 - **Never run any fastlane lane (`metadata`, `screenshots`, `header`, `beta`) or trigger `.github/workflows/testflight.yml` or `.github/workflows/app-store-metadata.yml` unless the owner asks.**
 - Owner-only release checklists live in the [Owner Release & Ops Runbook](https://linear.app/eestiilm/document/owner-release-and-ops-runbook-978d9997d674) in Linear.
 
 ## Ticket workflow
 
 - Agents work in Orca. The coordinator stays in the main checkout on `master` without implementing tickets there; each agent ticket runs in its own Orca worktree via `orca orchestration worker-start` on the ticket's git branch name.
-- Move the ticket to `In Progress` and assign `telbin-bot` when a worker starts (comment when useful). After PR merge, the coordinator releases the worker, removes the worktree, and moves the ticket to `Done`.
+- Move the ticket to `In Progress` and assign `telbin-bot` when a worker starts (comment when useful). After the push to `master`, the coordinator releases the worker, removes the worktree, and moves the ticket to `Done`.
 - Linear conventions (source of truth: [Linear Conventions](https://linear.app/eestiilm/document/linear-conventions-3ead849b1742)):
   - **Titles**: Plain sentence-case phrases; no colon prefixes (`App:`, `Website:`, `Widget:`, `CI:`, `Docs:`, etc.), emoji, or `You:` prefixes.
   - **Assignees**: Only manual owner-action tickets go to `andrius`; agent-executed tickets go to `telbin-bot` once started (`In Progress`, `In Review`, `Done`); leave `Backlog`/`Todo` agent tickets, parent epics, and canceled tickets unassigned.
@@ -89,8 +89,7 @@ xcodebuild test -project EstonianWeather.xcodeproj -scheme EstonianWeather -test
 ## Git workflow
 
 - One branch per `EES` ticket, named with the ticket's git branch name, in its Orca worktree.
-- Commit, push, open PRs, and comment on GitHub as `telbin-bot`. Never approve or directly merge PRs.
-- Open agent PRs against `master` ready for review (no `--draft`). `CODEOWNERS` requests `@Shiaulis`. Fix CI failures and review findings with follow-up commits and resolve threads.
-- Enabling squash auto-merge (`gh pr merge --auto --squash`) is allowed only before `@Shiaulis` approves; never run `gh pr merge` on an already-approved PR.
-- Follow `.github/pull_request_template.md` verbatim (exact sections and order, no extra sections, no "Generated with Claude Code" line). Dependabot and Crowdin (`l10n_master`) PRs are exempt — never edit their descriptions.
-- Never push to `master`. Never create or push tags.
+- Push straight to `master`, no PRs (owner decision, 2 December 2026). To land a ticket, rebase its branch on `origin/master` (`git pull --rebase`), run the format check, build and tests, then push to `master`. Never force-push `master`; it keeps linear history.
+- Commit, push and comment on GitHub as `telbin-bot`.
+- Dependabot and Crowdin (`l10n_master`) still open PRs; `CODEOWNERS` requests `@Shiaulis`. Never edit their descriptions.
+- Never create or push tags.
