@@ -72,7 +72,7 @@ The `EstonianWeather` test plan runs `EstonianWeatherTests`, `NetworkingTests`, 
 
 Tests use [Swift Testing](https://developer.apple.com/documentation/testing).
 
-CI runs on GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) for every pull request and every push to `master`.
+CI runs on GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) for every push to `master`.
 
 ## Project structure
 
@@ -93,7 +93,7 @@ CI runs on GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml
 
 ## Dependencies
 
-`WeatherCore` and `Networking` are dynamic framework targets inside `EstonianWeather.xcodeproj` (`WeatherCore` depends on `Networking`). Both used to be separate repos (weatherCore and networking) and were merged into this repository with their git history. They are not versioned or tagged separately: a change to them goes in the same pull request as the app change that needs it.
+`WeatherCore` and `Networking` are dynamic framework targets inside `EstonianWeather.xcodeproj` (`WeatherCore` depends on `Networking`). Both used to be separate repos (weatherCore and networking) and were merged into this repository with their git history. They are not versioned or tagged separately: a change to them goes in the same commit as the app change that needs it.
 
 Third-party dependencies, managed through Swift Package Manager in `EstonianWeather.xcodeproj`: [SWXMLHash](https://github.com/drmohundro/SWXMLHash) (`WeatherCore`) and [swift-http-types](https://github.com/apple/swift-http-types) (`Networking`).
 
@@ -126,9 +126,18 @@ Versions are tagged as plain `X.Y.Z` (no `v` prefix). Earlier releases: 1.2.0, 1
 
 ## Contributing
 
-Ideas and bug reports are welcome as [issues](https://github.com/Shiaulis/Eesti-Ilm/issues), and pull requests are welcome too. Before opening a pull request, run the format check, build and tests above. Project conventions are in [AGENTS.md](AGENTS.md).
+Ideas and bug reports are welcome as [issues](https://github.com/Shiaulis/Eesti-Ilm/issues). Before proposing a change, run the format check, build and tests above. Project conventions are in [AGENTS.md](AGENTS.md).
 
 To report a security issue, see [SECURITY.md](SECURITY.md). For user support, visit [eestiilm.app/support](https://eestiilm.app/support/). How the app handles data is described in the [Privacy Policy](https://eestiilm.app/privacy/).
+
+## Related
+
+The Eesti Ilm family:
+
+- [eestiilm.app](https://eestiilm.app) ([Website-eestiilm](https://github.com/Shiaulis/Website-eestiilm)): landing, privacy and support pages
+- [Design book](https://eestiilm.app/design/) ([DesignBook-eestiilm](https://github.com/Shiaulis/DesignBook-eestiilm)): the design source of truth for this app and the website
+
+Made by [telbin.dev](https://telbin.dev). Shared rules for all telbin.dev projects (git workflow, agent setup, web stack) live in [telbin-home](https://github.com/Shiaulis/telbin-home), a private repo.
 
 ## License
 
