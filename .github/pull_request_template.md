@@ -1,7 +1,3 @@
-## 🎫 Ticket
-
-<!-- Link to the Linear ticket -->
-
 ## 💡 Motivation
 
 <!-- Why this change is needed: the problem or bug. 1–2 sentences. -->

@@ -1,4 +1,4 @@
-# Crowdin configuration for the app's String Catalog (EES-28). Crowdin syncs `master` through its
+# Crowdin configuration for the app's String Catalog. Crowdin syncs `master` through its
 # GitHub integration (configured in the Crowdin project, not in this repo).
 #
 # Only Resources/Localizable.xcstrings goes to Crowdin. Settings.bundle (English only)
