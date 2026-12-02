@@ -90,7 +90,7 @@ xcodebuild test -project EstonianWeather.xcodeproj -scheme EstonianWeather -test
 
 - One branch per `EES` ticket, named with the ticket's git branch name, in its Orca worktree.
 - Commit, push, open PRs, and comment on GitHub as `telbin-bot`. Never approve or directly merge PRs.
-- Open agent PRs against `master` ready for review (no `--draft`; CodeRabbit skips drafts). `CODEOWNERS` requests `@Shiaulis`. Fix CI failures and CodeRabbit findings with follow-up commits and resolve threads.
+- Open agent PRs against `master` ready for review (no `--draft`). `CODEOWNERS` requests `@Shiaulis`. Fix CI failures and review findings with follow-up commits and resolve threads.
 - Enabling squash auto-merge (`gh pr merge --auto --squash`) is allowed only before `@Shiaulis` approves; never run `gh pr merge` on an already-approved PR.
 - Follow `.github/pull_request_template.md` verbatim (exact sections and order, no extra sections, no "Generated with Claude Code" line). Dependabot and Crowdin (`l10n_master`) PRs are exempt — never edit their descriptions.
 - Never push to `master`. Never create or push tags.
