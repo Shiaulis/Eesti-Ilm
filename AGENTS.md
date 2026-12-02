@@ -78,7 +78,7 @@ xcodebuild test -project EstonianWeather.xcodeproj -scheme EstonianWeather -test
 ## Ticket workflow
 
 - Agents work in Orca. The coordinator stays in the main checkout on `master` without implementing tickets there; each agent ticket runs in its own Orca worktree via `orca orchestration worker-start` on the ticket's git branch name.
-- Move the ticket to `In Progress` and assign `telbin-bot` when a worker starts (comment when useful). After the push to `master`, the coordinator releases the worker, removes the worktree, and moves the ticket to `Done`.
+- Move the ticket to `In Progress` and assign `telbin-bot` when a worker starts (comment when useful). After the worker's push to `master`, the coordinator releases the worker, removes the worktree and its local branch, and moves the ticket to `Done`.
 - Linear conventions (source of truth: [Linear Conventions](https://linear.app/eestiilm/document/linear-conventions-3ead849b1742)):
   - **Titles**: Plain sentence-case phrases; no colon prefixes (`App:`, `Website:`, `Widget:`, `CI:`, `Docs:`, etc.), emoji, or `You:` prefixes.
   - **Assignees**: Only manual owner-action tickets go to `andrius`; agent-executed tickets go to `telbin-bot` once started (`In Progress`, `In Review`, `Done`); leave `Backlog`/`Todo` agent tickets, parent epics, and canceled tickets unassigned.
@@ -88,8 +88,9 @@ xcodebuild test -project EstonianWeather.xcodeproj -scheme EstonianWeather -test
 
 ## Git workflow
 
-- One branch per `EES` ticket, named with the ticket's git branch name, in its Orca worktree.
-- Push straight to `master`, no PRs (owner decision, 2 December 2026). To land a ticket, rebase its branch on `origin/master` (`git pull --rebase`), run the format check, build and tests, then push to `master`. Never force-push `master`; it keeps linear history.
+- One local branch per `EES` ticket, named with the ticket's git branch name, in its Orca worktree. The branch exists only because a worktree needs one: never push it to `origin` and never open a PR for it.
+- Push straight to `master`, no PRs (owner decision, 2 December 2026). The worker lands its own ticket: rebase the branch on `origin/master` (`git pull --rebase`), run the format check, build and tests, then `git push origin HEAD:master`. If the push is rejected, run `git pull --rebase` again, re-run the checks and push again. Never force-push `master`; it keeps linear history.
+- Put the ticket ID in the commit message body as `Refs EES-123` (not `Closes`: the coordinator moves the ticket to `Done`).
 - Commit, push and comment on GitHub as `telbin-bot`.
 - Dependabot and Crowdin (`l10n_master`) still open PRs; `CODEOWNERS` requests `@Shiaulis`. Never edit their descriptions.
 - Never create or push tags.
