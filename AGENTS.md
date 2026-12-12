@@ -61,10 +61,6 @@ xcodebuild test -project EstonianWeather.xcodeproj -scheme EstonianWeather -test
 - Swift 6 with strict concurrency. Fix concurrency warnings; never silence them.
 - Write new tests with Swift Testing (`import Testing`), not XCTest.
 - `.swiftformat` is the style authority. Never add SwiftLint or Periphery.
-- Never add third-party dependencies without owner approval.
-- Keep changes scoped to the task; no drive-by refactoring.
-- Never commit secrets or personal data (API keys, Apple ID, private emails, phone numbers).
-- Never mention the owner's Apple Developer account, membership, or its status in files, commit messages, PR descriptions, or comments.
 - **Localization**: translating new or changed strings into Estonian is Claude's responsibility: Claude has Crowdin access via the connector as `telbin-bot` (Translator role). After changing source strings, wait for the source upload, translate them in Crowdin, leave them for Elisa's review (never approve), then sync and merge the `l10n_master` PR. English (`en`) and Estonian (`et`) only via `Resources/Localizable.xcstrings`. Every new string needs a translator comment; never edit `et` values by hand (Crowdin syncs them). Read [docs/localization.md](docs/localization.md) before changing UI text, `Settings.bundle`, or App Store metadata.
 - **Design**: Visual work follows the design book in [Shiaulis/DesignBook-eestiilm](https://github.com/Shiaulis/DesignBook-eestiilm) (local `~/Developer/DesignBook-eestiilm`, sections `#icon`, `#palette`, `#type`, `#symbols`, `#primitives`). Read it before changing UI, and don't invent colors, fonts, or symbols it doesn't define.
 - **Keeping `AGENTS.md` lean**: Only add cross-cutting rules needed in every session. Put task-specific guides in `docs/`, and let code and workflows document their own implementation.
@@ -78,7 +74,17 @@ xcodebuild test -project EstonianWeather.xcodeproj -scheme EstonianWeather -test
 
 ## Git workflow
 
-- Push straight to `master`, no PRs (owner decision, 2 December 2026): `git pull --rebase`, run the format check, build and tests, then push. If the push is rejected, pull --rebase again, re-run the checks and push again. Never force-push `master`; it keeps linear history.
-- Commit, push and comment on GitHub as `telbin-bot`.
-- Dependabot and Crowdin (`l10n_master`) still open PRs; `CODEOWNERS` requests `@Shiaulis`. Squash-merge only, and never edit their descriptions.
+- Before every push run the format check, build and tests (see Shared rules).
+- `CODEOWNERS` requests `@Shiaulis` on Dependabot and Crowdin (`l10n_master`) PRs. Never edit their descriptions.
+
+## Shared rules
+
+Copied from [telbin-home](https://github.com/Shiaulis/telbin-home) `AGENTS.md`, where they are kept. Change them there and in every repo's copy together.
+
+- **Linear history.** Push straight to `master`, no PRs: `git pull --rebase`, run the format check, build and tests, then push. If the push is rejected, pull --rebase again, re-run the checks and push again. Never force-push `master`, and never merge `master` into a branch. PRs that still come in (Crowdin, Dependabot) are squash-merged.
+- **Agents work as `telbin-bot`.** Author each commit as `telbin-bot <361091189+telbin-bot@users.noreply.github.com>` (`git -c user.name=telbin-bot -c user.email=361091189+telbin-bot@users.noreply.github.com commit ...`), never by changing the git config. Push and comment on GitHub with the `telbin-bot` login where the session has it.
+- No new third-party dependencies, CDNs, remote fonts or trackers without the owner's approval.
+- Keep changes scoped to the task. No drive-by refactoring.
+- Never commit secrets or personal data (SSH keys, hostnames from secrets, API keys, Apple ID, private emails, phone numbers).
+- Never mention the owner's Apple Developer account, membership or its status, in any file, commit, PR or comment.
 - Never create or push tags.
